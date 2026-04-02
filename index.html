@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindfulAI — Your Mental Health Companion</title>
+    <meta name="description" content="AI-powered mental health chatbot for emotional support, mood tracking, and personalized activity suggestions.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-brain">🧠</div>
+            <h2>MindfulAI</h2>
+            <p>Preparing your safe space...</p>
+            <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+        </div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="app hidden">
+        <!-- Sidebar Navigation -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">🧠</span>
+                    <span class="logo-text">MindfulAI</span>
+                </div>
+            </div>
+            <ul class="nav-list">
+                <li>
+                    <button class="nav-btn active" data-tab="chat" id="nav-chat">
+                        <span class="nav-icon">💬</span>
+                        <span class="nav-label">Chat</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-btn" data-tab="mood" id="nav-mood">
+                        <span class="nav-icon">📊</span>
+                        <span class="nav-label">Mood Tracker</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-btn" data-tab="activities" id="nav-activities">
+                        <span class="nav-icon">🎯</span>
+                        <span class="nav-label">Activities</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="nav-btn" data-tab="history" id="nav-history">
+                        <span class="nav-icon">📅</span>
+                        <span class="nav-label">History</span>
+                    </button>
+                </li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="mood-streak">
+                    <span class="streak-icon">🔥</span>
+                    <span id="streak-count" class="streak-count">0</span>
+                    <span class="streak-label">Day Streak</span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Mobile Header -->
+        <header class="mobile-header">
+            <button id="menu-toggle" class="menu-toggle" aria-label="Toggle menu">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="logo">
+                <span class="logo-icon">🧠</span>
+                <span class="logo-text">MindfulAI</span>
+            </div>
+            <div class="header-mood" id="header-mood-indicator">😊</div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+
+            <!-- ==================== CHAT TAB ==================== -->
+            <section id="tab-chat" class="tab-content active">
+                <div class="chat-container">
+                    <div class="chat-header">
+                        <div class="chat-header-info">
+                            <div class="bot-avatar">
+                                <span>🤖</span>
+                                <div class="status-dot online"></div>
+                            </div>
+                            <div>
+                                <h2>MindfulAI Assistant</h2>
+                                <p class="status-text">Always here for you</p>
+                            </div>
+                        </div>
+                        <button id="clear-chat-btn" class="icon-btn" title="Clear chat history">🗑️</button>
+                    </div>
+                    <div id="chat-messages" class="chat-messages">
+                        <!-- Messages will be injected here -->
+                    </div>
+                    <div class="chat-input-area">
+                        <div class="quick-replies" id="quick-replies">
+                            <button class="quick-reply-btn" data-message="I'm feeling sad today">😢 I'm sad</button>
+                            <button class="quick-reply-btn" data-message="I'm feeling anxious">😰 Anxious</button>
+                            <button class="quick-reply-btn" data-message="I feel stressed out">😫 Stressed</button>
+                            <button class="quick-reply-btn" data-message="I'm feeling happy!">😊 Happy</button>
+                            <button class="quick-reply-btn" data-message="I feel lonely">😔 Lonely</button>
+                        </div>
+                        <form id="chat-form" class="chat-input-form">
+                            <input type="text" id="chat-input" class="chat-input" placeholder="Share how you're feeling..." autocomplete="off" required>
+                            <button type="submit" id="send-btn" class="send-btn" title="Send message">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== MOOD TRACKER TAB ==================== -->
+            <section id="tab-mood" class="tab-content">
+                <div class="mood-tracker-container">
+                    <div class="section-header">
+                        <h2>How are you feeling?</h2>
+                        <p>Select the mood that best describes you right now</p>
+                    </div>
+
+                    <!-- Mood Selector -->
+                    <div class="mood-selector">
+                        <button class="mood-emoji-btn" data-mood="happy" data-emoji="😊" title="Happy">
+                            <span class="emoji">😊</span>
+                            <span class="mood-name">Happy</span>
+                        </button>
+                        <button class="mood-emoji-btn" data-mood="sad" data-emoji="😢" title="Sad">
+                            <span class="emoji">😢</span>
+                            <span class="mood-name">Sad</span>
+                        </button>
+                        <button class="mood-emoji-btn" data-mood="anxious" data-emoji="😰" title="Anxious">
+                            <span class="emoji">😰</span>
+                            <span class="mood-name">Anxious</span>
+                        </button>
+                        <button class="mood-emoji-btn" data-mood="angry" data-emoji="😡" title="Angry">
+                            <span class="emoji">😡</span>
+                            <span class="mood-name">Angry</span>
+                        </button>
+                        <button class="mood-emoji-btn" data-mood="stressed" data-emoji="😫" title="Stressed">
+                            <span class="emoji">😫</span>
+                            <span class="mood-name">Stressed</span>
+                        </button>
+                        <button class="mood-emoji-btn" data-mood="lonely" data-emoji="😔" title="Lonely">
+                            <span class="emoji">😔</span>
+                            <span class="mood-name">Lonely</span>
+                        </button>
+                        <button class="mood-emoji-btn" data-mood="neutral" data-emoji="😐" title="Neutral">
+                            <span class="emoji">😐</span>
+                            <span class="mood-name">Neutral</span>
+                        </button>
+                    </div>
+
+                    <!-- Intensity Slider -->
+                    <div id="intensity-section" class="intensity-section hidden">
+                        <label for="intensity-slider" class="intensity-label">
+                            Intensity: <span id="intensity-value" class="intensity-value">5</span>/10
+                        </label>
+                        <input type="range" id="intensity-slider" class="intensity-slider" min="1" max="10" value="5">
+                        <div class="intensity-labels">
+                            <span>Mild</span>
+                            <span>Moderate</span>
+                            <span>Intense</span>
+                        </div>
+                    </div>
+
+                    <!-- Journal Note -->
+                    <div id="note-section" class="note-section hidden">
+                        <label for="mood-note">Add a note (optional)</label>
+                        <textarea id="mood-note" class="mood-note" placeholder="What's on your mind? Writing it out can help..." rows="3"></textarea>
+                    </div>
+
+                    <!-- Log Button -->
+                    <button id="log-mood-btn" class="log-mood-btn hidden">
+                        <span>Log My Mood</span>
+                        <span class="btn-sparkle">✨</span>
+                    </button>
+
+                    <!-- Mood Chart -->
+                    <div class="mood-chart-section">
+                        <div class="chart-header">
+                            <h3>Your Mood Journey</h3>
+                            <div class="chart-period-toggle">
+                                <button class="period-btn active" data-period="7">7 Days</button>
+                                <button class="period-btn" data-period="30">30 Days</button>
+                            </div>
+                        </div>
+                        <div class="chart-wrapper">
+                            <canvas id="mood-chart" width="800" height="300"></canvas>
+                        </div>
+                        <div id="no-chart-data" class="no-data-message">
+                            <span class="no-data-icon">📈</span>
+                            <p>Start logging moods to see your journey!</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== ACTIVITIES TAB ==================== -->
+            <section id="tab-activities" class="tab-content">
+                <div class="activities-container">
+                    <div class="section-header">
+                        <h2>Suggested Activities</h2>
+                        <p>Activities tailored to help you feel better</p>
+                    </div>
+
+                    <!-- Mood Filter -->
+                    <div class="mood-filter">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="happy">😊 Happy</button>
+                        <button class="filter-btn" data-filter="sad">😢 Sad</button>
+                        <button class="filter-btn" data-filter="anxious">😰 Anxious</button>
+                        <button class="filter-btn" data-filter="angry">😡 Angry</button>
+                        <button class="filter-btn" data-filter="stressed">😫 Stressed</button>
+                        <button class="filter-btn" data-filter="lonely">😔 Lonely</button>
+                        <button class="filter-btn" data-filter="neutral">😐 Neutral</button>
+                    </div>
+
+                    <!-- Activity Cards Grid -->
+                    <div id="activities-grid" class="activities-grid">
+                        <!-- Activity cards injected by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== HISTORY TAB ==================== -->
+            <section id="tab-history" class="tab-content">
+                <div class="history-container">
+                    <div class="section-header">
+                        <h2>Mood History</h2>
+                        <p>A record of your emotional journey</p>
+                    </div>
+                    <div id="history-list" class="history-list">
+                        <!-- History items injected by JS -->
+                    </div>
+                    <div id="no-history-data" class="no-data-message">
+                        <span class="no-data-icon">📖</span>
+                        <p>No mood entries yet. Start tracking to see your history!</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Floating Mood Log Button -->
+    <button id="fab-mood" class="fab-mood" title="Quick mood log">
+        <span>😊</span>
+    </button>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <span id="toast-icon" class="toast-icon">✅</span>
+        <span id="toast-message" class="toast-message">Mood logged!</span>
+    </div>
+
+    <!-- Mood Log Success Modal -->
+    <div id="mood-success-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-emoji" id="modal-emoji">😊</div>
+            <h3 id="modal-title">Mood Logged!</h3>
+            <p id="modal-message">Great job taking a moment to check in with yourself.</p>
+            <button id="modal-close" class="modal-close-btn">Continue</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/sql-wasm.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
